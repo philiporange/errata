@@ -17,11 +17,11 @@ node bin/naivecoin.js
 ### C (with GPU mining)
 
 ```bash
-cd coopcoin-c
+cd errata-c
 mkdir -p build && cd build
 cmake ..
 make
-./coopcoin --name node1 -p 3001
+./errata --name node1 -p 3001
 ```
 
 **Build requirements:** CMake 3.18+, OpenSSL, libcurl, libmicrohttpd, pthreads. CUDA toolkit is optional -- GPU mining is enabled automatically when available.
@@ -31,7 +31,7 @@ make
 sudo apt install cmake libssl-dev libcurl4-openssl-dev libmicrohttpd-dev
 
 # Build without GPU (if no CUDA)
-cmake -DCOOPCOIN_CUDA_ENABLED=OFF ..
+cmake -DERRATA_ENABLE_CUDA=OFF ..
 ```
 
 ## CLI
@@ -40,7 +40,7 @@ Both implementations accept the same flags:
 
 ```
 node bin/naivecoin.js [options]    # JavaScript
-coopcoin-c/build/coopcoin [options]  # C
+errata-c/build/errata [options]  # C
 ```
 
 | Flag | Env Variable | Default | Description |
@@ -62,8 +62,8 @@ node bin/naivecoin.js -p 3001 --name node1
 node bin/naivecoin.js -p 3002 --name node2 --peers http://localhost:3001
 
 # C (same flags)
-coopcoin-c/build/coopcoin -p 3001 --name node1
-coopcoin-c/build/coopcoin -p 3002 --name node2 --peers http://localhost:3001
+errata-c/build/errata -p 3001 --name node1
+errata-c/build/errata -p 3002 --name node2 --peers http://localhost:3001
 ```
 
 ### PM2
@@ -160,10 +160,10 @@ The miner:
 **C:** spawns one thread per CPU core plus one thread per CUDA GPU. By default all GPUs are used. Control GPU selection with the `--gpus` flag:
 
 ```bash
-coopcoin --gpus none          # CPU-only mining
-coopcoin --gpus all           # all GPUs (default)
-coopcoin --gpus 0             # single GPU (device 0)
-coopcoin --gpus 0,2           # specific GPUs by index
+errata --gpus none          # CPU-only mining
+errata --gpus all           # all GPUs (default)
+errata --gpus 0             # single GPU (device 0)
+errata --gpus 0,2           # specific GPUs by index
 ```
 
 After each block is mined, the log reports elapsed time, total hashes, and hash rate:
@@ -386,7 +386,7 @@ Returns `{"confirmations": 3}` -- the number of nodes (local + peers) that have 
 
 ## Configuration
 
-Constants in `lib/config.js` (JS) and `coopcoin-c/src/config.h` (C). Do not change after blockchain initialization.
+Constants in `lib/config.js` (JS) and `errata-c/src/config.h` (C). Do not change after blockchain initialization.
 
 | Parameter | Value | Description |
 |-----------|-------|-------------|
@@ -446,8 +446,8 @@ npm test
 npm run coverage
 
 # C tests (after building)
-coopcoin-c/build/test_crypto    # Ed25519 and SHA-256 tests
-coopcoin-c/build/test_hashes    # Block hash validation
+errata-c/build/test_crypto    # Ed25519 and SHA-256 tests
+errata-c/build/test_hashes    # Block hash validation
 ```
 
 ## npm Scripts

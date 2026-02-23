@@ -164,8 +164,8 @@ Errata has two implementations sharing the same protocol, data format, and REST 
 
 | | JavaScript (Node.js) | C |
 |---|---|---|
-| **Directory** | `lib/`, `bin/` | `coopcoin-c/` |
-| **Entry point** | `node bin/naivecoin.js` | `coopcoin-c/build/coopcoin` |
+| **Directory** | `lib/`, `bin/` | `errata-c/` |
+| **Entry point** | `node bin/naivecoin.js` | `errata-c/build/errata` |
 | **Mining** | Single worker thread | Multi-threaded CPU + multi-GPU (CUDA) |
 | **Build** | `npm install` | CMake (see below) |
 | **Dependencies** | Express, Elliptic, Threads | OpenSSL, libcurl, libmicrohttpd, CUDA (optional) |
@@ -183,11 +183,11 @@ node bin/naivecoin.js
 ## Quick start (C)
 
 ```sh
-cd coopcoin-c
+cd errata-c
 mkdir -p build && cd build
 cmake ..
 make
-./coopcoin --name node1 -p 3001
+./errata --name node1 -p 3001
 ```
 
 Requires CMake 3.18+, OpenSSL, libcurl, and libmicrohttpd. CUDA is optional -- if an NVIDIA GPU and CUDA toolkit are available, GPU mining is enabled automatically.
@@ -197,10 +197,10 @@ Requires CMake 3.18+, OpenSSL, libcurl, and libmicrohttpd. CUDA is optional -- i
 The C miner automatically detects all CUDA-capable GPUs and launches one mining thread per device. CPU threads run in parallel with the GPU threads. Use `--gpus` to control GPU selection:
 
 ```sh
-coopcoin --gpus none          # CPU-only mining
-coopcoin --gpus all           # all GPUs (default)
-coopcoin --gpus 0             # single GPU (device 0)
-coopcoin --gpus 0,2           # specific GPUs by index
+errata --gpus none          # CPU-only mining
+errata --gpus all           # all GPUs (default)
+errata --gpus 0             # single GPU (device 0)
+errata --gpus 0,2           # specific GPUs by index
 ```
 
 After each block is mined, the log reports hash rate with auto-scaled units:
@@ -218,8 +218,8 @@ node bin/naivecoin.js -p 3001 --name node1
 node bin/naivecoin.js -p 3002 --name node2 --peers http://localhost:3001
 
 # Or with the C implementation
-coopcoin-c/build/coopcoin -p 3001 --name node1
-coopcoin-c/build/coopcoin -p 3002 --name node2 --peers http://localhost:3001
+errata-c/build/errata -p 3001 --name node1
+errata-c/build/errata -p 3002 --name node2 --peers http://localhost:3001
 
 # Access the Swagger UI
 # http://localhost:3001/api-docs/
@@ -236,7 +236,7 @@ Nodes discover each other transitively -- if node2 connects to node1, and node3 
 
 ## Configuration
 
-Defaults in `lib/config.js` (JS) and `coopcoin-c/src/config.h` (C):
+Defaults in `lib/config.js` (JS) and `errata-c/src/config.h` (C):
 
 | Parameter | Value | Description |
 |-----------|-------|-------------|
