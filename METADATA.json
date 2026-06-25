@@ -1,0 +1,104 @@
+{
+  "name": "Errata",
+  "short_description": "A cryptocurrency protocol where every transaction is a revocable pledge, designed for safe AI agent spending without trivial prompt injection exploits.",
+  "long_description": "Errata is a prototype blockchain system designed to enable AI agents to safely spend money without vulnerability to prompt injection attacks. Unlike traditional cryptocurrencies where transactions are immediate and irreversible, Errata implements a novel pledge mechanism inspired by crowdfunding. Multiple participants can pledge funds toward a shared goal (specified by a recipient address and target amount), with pledged funds remaining locked until the goal is reached. Pledgers can reclaim their funds if the goal is never met. This multi-step, revocable model provides critical safety properties: (1) no single compromised agent context can unilaterally move money, and (2) a supervisory agent or human can claw back suspicious pledges before execution. Direct transfers are implemented as pledges where amount equals goal amount, making them instantly executable. Errata provides two wire-compatible implementations\u2014JavaScript (Node.js with single-threaded mining) and C (with multi-threaded CPU and CUDA GPU mining)\u2014sharing identical blockchain format, REST API, and P2P protocol, enabling seamless node peering and synchronization.",
+  "keywords": [
+    "cryptocurrency",
+    "blockchain",
+    "ai-agents",
+    "agent-safety",
+    "proof-of-work",
+    "pledge-mechanism",
+    "crowdfunding",
+    "revocable-transactions",
+    "multi-signature-protocol",
+    "eddsa-cryptography",
+    "utxo-model",
+    "gpu-mining",
+    "cuda",
+    "multi-threaded-mining",
+    "rest-api",
+    "p2p-network",
+    "wallet-management",
+    "prompt-injection-defense"
+  ],
+  "primary_language": "JavaScript",
+  "languages": [
+    "JavaScript",
+    "C",
+    "CUDA",
+    "Pug"
+  ],
+  "frameworks": [
+    "Express.js",
+    "Elliptic (EdDSA cryptography)",
+    "Threads.js (worker threads)",
+    "Swagger UI",
+    "libmicrohttpd (HTTP server)",
+    "libcurl (HTTP client)",
+    "OpenSSL (cryptography)",
+    "CUDA (GPU acceleration)"
+  ],
+  "modules": [
+    {
+      "path": "lib/blockchain/index.js",
+      "description": "Core blockchain validation: block creation, transaction processing, pledge goal accumulation tracking, and ledger state management."
+    },
+    {
+      "path": "lib/blockchain/transaction.js",
+      "description": "Transaction model supporting pledge, fee, and reward types with cryptographic signing, verification, and serialization."
+    },
+    {
+      "path": "lib/blockchain/block.js",
+      "description": "Block structure with SHA256 hashing, proof-of-work validation, and difficulty threshold checking."
+    },
+    {
+      "path": "lib/miner/index.js",
+      "description": "Proof-of-work mining using worker threads; includes fountain mining for network bootstrapping with ephemeral keypairs."
+    },
+    {
+      "path": "lib/operator/index.js",
+      "description": "Wallet operator managing pledge transactions, address generation, balance queries, and transaction lifecycle."
+    },
+    {
+      "path": "lib/operator/transactionBuilder.js",
+      "description": "Pledge transaction builder handling UTXO selection, input/output construction, change calculation, and EdDSA signing."
+    },
+    {
+      "path": "lib/operator/wallet.js",
+      "description": "Wallet implementation with Ed25519 keypair derivation from passwords and deterministic address generation."
+    },
+    {
+      "path": "lib/node/index.js",
+      "description": "P2P network synchronization: peer discovery, block propagation, transaction relay, and chain reconciliation."
+    },
+    {
+      "path": "lib/httpServer/index.js",
+      "description": "REST API server with endpoints for blockchain queries, wallet operations, mining control, and pledge status tracking."
+    },
+    {
+      "path": "lib/util/cryptoEdDSAUtil.js",
+      "description": "Ed25519 signature generation and verification utilities for transaction authentication."
+    },
+    {
+      "path": "lib/util/cryptoUtil.js",
+      "description": "SHA-256 hashing and random ID generation for block hashes and transaction identifiers."
+    },
+    {
+      "path": "lib/config.js",
+      "description": "Configuration constants: mining rewards (5B satoshis), transaction limits (2 per block), pledge spacing rules, and difficulty adjustment."
+    },
+    {
+      "path": "errata-c/src/blockchain/",
+      "description": "C implementation of blockchain primitives: block validation, transaction processing, and pledge state tracking."
+    },
+    {
+      "path": "errata-c/src/miner/",
+      "description": "C multi-threaded proof-of-work miner with automatic GPU detection and CUDA kernel execution for hash computation."
+    },
+    {
+      "path": "bin/naivecoin.js",
+      "description": "CLI entry point for launching nodes with command-line argument parsing for port, peers, logging, and node naming."
+    }
+  ]
+}
