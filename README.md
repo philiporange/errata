@@ -156,7 +156,7 @@ curl -X POST http://localhost:3001/fountain/mine
 curl http://localhost:3001/fountain
 ```
 
-The keypair is cleared whenever any new block is added (normal mine, peer sync, or another fountain mine), so consumers must grab it before the next block arrives.
+The keypair is replaced when the fountain mines again; it persists across blocks mined by other nodes or received from the network.
 
 ## Implementations
 
@@ -221,7 +221,7 @@ node bin/naivecoin.js -p 3002 --name node2 --peers http://localhost:3001
 errata-c/build/errata -p 3001 --name node1
 errata-c/build/errata -p 3002 --name node2 --peers http://localhost:3001
 
-# Access the Swagger UI
+# Access the Swagger UI (JavaScript implementation)
 # http://localhost:3001/api-docs/
 ```
 
@@ -251,7 +251,3 @@ Defaults in `lib/config.js` (JS) and `errata-c/src/config.h` (C):
 ## Acknowledgements
 
 Errata is a modified fork of [naivecoin](https://github.com/conradoqg/naivecoin) by [conradoqg](https://github.com/conradoqg), which was itself inspired by [naivechain](https://github.com/lhartikk/naivechain) by [lhartikk](https://github.com/lhartikk). The original naivecoin provides a clear, minimal cryptocurrency implementation -- block structure, proof-of-work, UTXO model, EdDSA signing, wallets, P2P synchronization, and a REST API -- all in under 1500 lines of JavaScript. Errata preserves that infrastructure and replaces the `regular` transaction type with the pledge type described above.
-
-## License
-
-Apache 2.0 (inherited from naivecoin).

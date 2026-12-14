@@ -48,9 +48,12 @@ errata-c/build/errata [options]  # C
 | `-a, --host` | `HOST` | `localhost` | Bind address |
 | `-p, --port` | `PORT` or `HTTP_PORT` | `3001` | HTTP port |
 | `-l, --log-level` | `LOG_LEVEL` | `6` | 0=silent, 3=error, 4=warn, 6=info, 7=debug |
-| `--peers` | `PEERS` | | Comma-separated peer URLs |
+| `--peers` | `PEERS` | | Peer URLs (`PEERS` is comma-separated; `--peers` is space-separated in JS and comma-separated in C) |
 | `--name` | `NAME` | `1` | Node identifier |
 | `--gpus` | `GPUS` | `all` | GPU selection: `all`, `none`, or comma-separated device indices (e.g. `0,2`) (C only) |
+| `-h, --help` | | | Show help message |
+
+Note: in the JavaScript implementation, environment variables take precedence over CLI flags; in the C implementation, CLI flags override environment variables.
 
 ## Running a Network
 
@@ -322,9 +325,9 @@ curl http://localhost:3001/blockchain/blocks/transactions/{transactionId}   # co
 curl http://localhost:3001/blockchain/transactions/unspent?address={addr}   # UTXOs for an address
 ```
 
-### HTML views
+### HTML views (JavaScript only)
 
-When requesting with `Accept: text/html`:
+When requesting with `Accept: text/html` from the JavaScript server (Swagger UI at `/api-docs/` is also JavaScript-only):
 
 ```bash
 curl -H "Accept: text/html" http://localhost:3001/blockchain               # blockchain viewer
